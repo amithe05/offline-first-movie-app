@@ -1,0 +1,38 @@
+import 'package:dio/dio.dart';
+import '../models/movie_model.dart';
+
+abstract class MovieRemoteDataSource {
+  Future<List<MovieModel>> getMovies(int page);
+  Future<MovieModel> getMovieDetail(int id);
+}
+
+class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
+  final Dio dio;
+
+  MovieRemoteDataSourceImpl(this.dio);
+
+  @override
+  Future<List<MovieModel>> getMovies(int page) async {
+    final response = await dio.get(
+      'https://api.themoviedb.org/3/trending/movie/day',
+      queryParameters: {
+        'page': page,
+        'api_key': '040e2996f58205aadaf2fab2d59cbfc4',
+      },
+    );
+
+    final List data = response.data['results'];
+
+    return data.map((e) => MovieModel.fromJson(e)).toList();
+  }
+
+  @override
+  Future<MovieModel> getMovieDetail(int id) async {
+    final response = await dio.get(
+      'https://api.themoviedb.org/3/movie/$id',
+      queryParameters: {'api_key': '040e2996f58205aadaf2fab2d59cbfc4'},
+    );
+
+    return MovieModel.fromJson(response.data);
+  }
+}

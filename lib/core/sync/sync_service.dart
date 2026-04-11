@@ -8,14 +8,14 @@ class SyncService {
   SyncService(this.db, this.remote);
 
   Future<void> syncUsers() async {
-    final users = await db.getUnsyncedUsers();
+    final unsynced = await db.getUnsyncedUsers();
 
-    for (final user in users) {
+    for (final user in unsynced) {
       try {
         await remote.addUser(user.name, user.job);
         await db.markSynced(user.id);
       } catch (_) {
-        // retry later
+        // ignore
       }
     }
   }

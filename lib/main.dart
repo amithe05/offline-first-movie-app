@@ -1,13 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:offline_first_movie_app/core/sync/sync_service.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_bloc.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_event.dart';
 import 'package:offline_first_movie_app/features/users/presentation/screens/user_screens.dart';
+import 'package:workmanager/workmanager.dart';
 import 'injection_container.dart' as di;
+
+void callbackDispatcher() {
+  Workmanager().executeTask((task, inputData) async {
+    // 🔥 CALL SYNC LOGIC HERE
+    await di.sl<SyncService>().syncUsers();
+
+    return Future.value(true);
+  });
+}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await di.init();
+
+  await Workmanager().initialize(callbackDispatcher);
+
+  Workmanager().registerPeriodicTask(
+    "syncTask",
+    "syncUsersTask",
+    frequency: const Duration(minutes: 15),
+  );
 
   runApp(const MyApp());
 }

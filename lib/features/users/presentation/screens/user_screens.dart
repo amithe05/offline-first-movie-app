@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:offline_first_movie_app/features/movies/presentation/bloc/movie_bloc.dart';
+import 'package:offline_first_movie_app/features/movies/presentation/screens/movie_screen.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_bloc.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_event.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_state.dart';
+import 'package:offline_first_movie_app/injection_container.dart' as di;
 
 class UsersScreen extends StatefulWidget {
   const UsersScreen({super.key});
@@ -54,6 +57,17 @@ class _UsersScreenState extends State<UsersScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: ListTile(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => BlocProvider(
+                          create: (_) => di.sl<MovieBloc>(),
+                          child: MoviesScreen(userId: user.id),
+                        ),
+                      ),
+                    );
+                  },
                   leading: CircleAvatar(
                     backgroundColor: Colors.blue.shade100,
                     backgroundImage: NetworkImage(user.avatar),

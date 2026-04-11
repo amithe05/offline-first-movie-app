@@ -6,6 +6,9 @@ import 'package:path/path.dart' as p;
 
 part 'app_database.g.dart';
 
+/// ===============================
+/// 👤 USERS TABLE
+/// ===============================
 class Users extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
@@ -13,30 +16,91 @@ class Users extends Table {
   BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
 }
 
-@DriftDatabase(tables: [Users])
+/// ===============================
+/// 🔖 BOOKMARKS TABLE
+/// ===============================
+class Bookmarks extends Table {
+  IntColumn get id => integer()(); // movieId
+  IntColumn get userId => integer()(); // link to user
+  TextColumn get title => text()();
+  TextColumn get poster => text()();
+
+  @override
+  Set<Column> get primaryKey => {id, userId};
+}
+
+/// ===============================
+/// 🗄 DATABASE
+/// ===============================
+@DriftDatabase(tables: [Users, Bookmarks])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
   int get schemaVersion => 1;
 
-  // 🔥 INSERT
+  // ===============================
+  // 👤 USER METHODS
+  // ===============================
+
   Future<int> insertUser(UsersCompanion user) => into(users).insert(user);
 
-  // 🔥 GET ALL USERS (better than only unsynced)
   Future<List<User>> getAllUsers() => select(users).get();
 
-  // 🔥 GET UNSYNCED USERS
   Future<List<User>> getUnsyncedUsers() =>
       (select(users)..where((u) => u.isSynced.equals(false))).get();
 
-  // 🔥 MARK AS SYNCED
   Future<void> markSynced(int id) =>
       (update(users)..where((u) => u.id.equals(id))).write(
         const UsersCompanion(isSynced: Value(true)),
       );
+
+  // ===============================
+  // 🔖 BOOKMARK METHODS
+  // ===============================
+
+  /// ➕ Add bookmark
+  Future<void> addBookmark({
+    required int movieId,
+    required int userId,
+    required String title,
+    required String poster,
+  }) async {
+    print("🔥 INSERTING BOOKMARK: $movieId");
+
+    await into(bookmarks).insert(
+      BookmarksCompanion(
+        id: Value(movieId),
+        userId: Value(userId),
+        title: Value(title),
+        poster: Value(poster),
+      ),
+      mode: InsertMode.insertOrReplace, // 🔥 safer
+    );
+  }
+
+  /// 📥 Get all bookmarks for a user
+  Future<List<Bookmark>> getBookmarks(int userId) =>
+      (select(bookmarks)..where((b) => b.userId.equals(userId))).get();
+
+  /// ❌ Remove bookmark
+  Future<void> removeBookmark(int movieId, int userId) => (delete(
+    bookmarks,
+  )..where((b) => b.id.equals(movieId) & b.userId.equals(userId))).go();
+
+  /// 🔍 Check bookmark
+  Future<bool> isBookmarked(int movieId, int userId) async {
+    final result = await (select(
+      bookmarks,
+    )..where((b) => b.id.equals(movieId) & b.userId.equals(userId))).get();
+
+    return result.isNotEmpty;
+  }
 }
 
+/// ===============================
+/// 🔌 DB CONNECTION
+/// ===============================
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dir = await getApplicationDocumentsDirectory();
