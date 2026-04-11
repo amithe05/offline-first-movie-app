@@ -29,8 +29,6 @@ class UserBloc extends Bloc<UserEvent, UserState> {
         ),
       );
     } catch (e) {
-      print("FetchUsers Error: $e");
-
       emit(state.copyWith(isLoading: false));
     }
   }

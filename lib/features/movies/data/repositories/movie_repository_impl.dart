@@ -22,8 +22,6 @@ class MovieRepositoryImpl implements MovieRepository {
         return movie.copyWith(isBookmarked: bookmarkedIds.contains(movie.id));
       }).toList();
     } catch (e) {
-      print("🔥 API FAILED → USING LOCAL DB");
-
       final bookmarks = await db.getBookmarks(userId);
 
       return bookmarks.map((b) {
@@ -53,10 +51,8 @@ class MovieRepositoryImpl implements MovieRepository {
         title: movie.title,
         poster: movie.poster,
       );
-      print("✅ Added bookmark: ${movie.id}");
     }
     final all = await db.getBookmarks(userId);
-    print("🔥 ALL BOOKMARKS: $all");
   }
 
   @override

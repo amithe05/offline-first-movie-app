@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../models/movie_model.dart';
 
 abstract class MovieRemoteDataSource {
@@ -13,12 +14,10 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
 
   @override
   Future<List<MovieModel>> getMovies(int page) async {
+    final apiKey = dotenv.env['MOVIE_API_KEY'];
     final response = await dio.get(
       'https://api.themoviedb.org/3/trending/movie/day',
-      queryParameters: {
-        'page': page,
-        'api_key': '040e2996f58205aadaf2fab2d59cbfc4',
-      },
+      queryParameters: {'page': page, 'api_key': apiKey},
     );
 
     final List data = response.data['results'];
@@ -28,9 +27,11 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
 
   @override
   Future<MovieModel> getMovieDetail(int id) async {
+    final apiKey = dotenv.env['MOVIE_API_KEY'];
+
     final response = await dio.get(
       'https://api.themoviedb.org/3/movie/$id',
-      queryParameters: {'api_key': '040e2996f58205aadaf2fab2d59cbfc4'},
+      queryParameters: {'api_key': apiKey},
     );
 
     return MovieModel.fromJson(response.data);

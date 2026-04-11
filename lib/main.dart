@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:offline_first_movie_app/core/sync/sync_service.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_bloc.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_event.dart';
@@ -17,6 +18,8 @@ void callbackDispatcher() {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
+
   await di.init();
 
   await Workmanager().initialize(callbackDispatcher);

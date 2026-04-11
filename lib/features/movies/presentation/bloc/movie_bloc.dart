@@ -36,7 +36,6 @@ class MovieBloc extends Bloc<MovieEvent, MovieState> {
         ),
       );
     } catch (e) {
-      print("FetchMovies Error: $e");
       emit(state.copyWith(isLoading: false));
     }
   }
