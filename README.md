@@ -85,8 +85,7 @@ flutter run
 - Production-ready code structure
 
 
-👨‍💻 Author
-Amith
+
 
 
 
