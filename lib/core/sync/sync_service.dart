@@ -14,9 +14,7 @@ class SyncService {
       try {
         await remote.addUser(user.name, user.job);
         await db.markSynced(user.id);
-      } catch (_) {
-        // ignore
-      }
+      } catch (_) {}
     }
   }
 }

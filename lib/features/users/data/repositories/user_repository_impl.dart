@@ -13,10 +13,8 @@ class UserRepositoryImpl implements UserRepository {
 
   UserRepositoryImpl(this.remoteDataSource, this.db, this.connectivity);
 
-  // 🔥 FINAL STABLE GET USERS
   @override
   Future<List<User>> getUsers(int page) async {
-    // ✅ Always get local users first (source of truth)
     final localUsers = await _getLocalUsers();
 
     List<User> remoteUsers = [];
@@ -27,16 +25,13 @@ class UserRepositoryImpl implements UserRepository {
       print("Remote fetch failed: $e");
     }
 
-    // ✅ Page 1 → merge local + remote
     if (page == 1) {
       return [...localUsers, ...remoteUsers];
     }
 
-    // ✅ Other pages → only remote
     return remoteUsers;
   }
 
-  // 🔥 ADD USER (OFFLINE-FIRST)
   @override
   Future<void> addUser(String name, String job) async {
     final isOnline = await connectivity.isOnline();
@@ -52,7 +47,6 @@ class UserRepositoryImpl implements UserRepository {
     }
   }
 
-  // 🔥 SAVE TO LOCAL DB
   Future<void> _saveOffline(String name, String job) async {
     await db.insertUser(
       UsersCompanion(
@@ -63,7 +57,6 @@ class UserRepositoryImpl implements UserRepository {
     );
   }
 
-  // 🔥 GET ALL LOCAL USERS (IMPORTANT FIX)
   Future<List<User>> _getLocalUsers() async {
     final localUsers = await db.getAllUsers();
 

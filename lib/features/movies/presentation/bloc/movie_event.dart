@@ -9,7 +9,6 @@ class ToggleBookmark extends MovieEvent {
   ToggleBookmark(this.movie, this.userId);
 }
 
-// 🔥 ADD THIS (YOUR ERROR FIX)
 class FetchMovieDetail extends MovieEvent {
   final int movieId;
 

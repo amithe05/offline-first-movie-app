@@ -18,7 +18,6 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
   void initState() {
     super.initState();
 
-    // 🔥 Trigger API call
     context.read<MovieBloc>().add(FetchMovieDetail(widget.movieId));
   }
 
@@ -33,14 +32,12 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
 
       body: BlocBuilder<MovieBloc, MovieState>(
         builder: (context, state) {
-          // 🔄 Loading
           if (state.isDetailLoading) {
             return const Center(child: CircularProgressIndicator());
           }
 
           final movie = state.selectedMovie;
 
-          // ❌ No data
           if (movie == null) {
             return const Center(child: Text("No data available"));
           }
@@ -49,7 +46,6 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // 🎬 Poster
                 Image.network(
                   movie.poster,
                   width: double.infinity,
@@ -66,7 +62,6 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
 
                 const SizedBox(height: 16),
 
-                // 🎬 Title
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
@@ -80,7 +75,6 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
 
                 const SizedBox(height: 8),
 
-                // ⭐ Rating
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
@@ -91,7 +85,6 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
 
                 const SizedBox(height: 8),
 
-                // 📅 Release Date
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
@@ -102,7 +95,6 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
 
                 const SizedBox(height: 16),
 
-                // 📝 Overview
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(

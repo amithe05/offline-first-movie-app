@@ -6,7 +6,6 @@ class MovieState {
   final bool isLoading;
   final bool hasReachedMax;
 
-  // 🔥 ADD THESE
   final Movie? selectedMovie;
   final bool isDetailLoading;
   final Set<int> bookmarkedIds;
@@ -27,9 +26,9 @@ class MovieState {
       page: 1,
       isLoading: false,
       hasReachedMax: false,
-      selectedMovie: null, // 🔥
+      selectedMovie: null,
       isDetailLoading: false,
-      bookmarkedIds: {}, // 🔥
+      bookmarkedIds: {},
     );
   }
 

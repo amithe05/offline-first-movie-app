@@ -24,7 +24,6 @@ class MovieRepositoryImpl implements MovieRepository {
     } catch (e) {
       print("🔥 API FAILED → USING LOCAL DB");
 
-      // 🔥 FALLBACK TO BOOKMARKS ONLY
       final bookmarks = await db.getBookmarks(userId);
 
       return bookmarks.map((b) {

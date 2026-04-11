@@ -14,7 +14,6 @@ class UserBloc extends Bloc<UserEvent, UserState> {
     on<AddUserEvent>(_onAddUser);
   }
 
-  // 🔥 FETCH USERS
   Future<void> _onFetchUsers(FetchUsers event, Emitter<UserState> emit) async {
     try {
       emit(state.copyWith(isLoading: true));
@@ -36,7 +35,6 @@ class UserBloc extends Bloc<UserEvent, UserState> {
     }
   }
 
-  // 🔥 LOAD MORE USERS (PAGINATION)
   Future<void> _onLoadMoreUsers(
     LoadMoreUsers event,
     Emitter<UserState> emit,
@@ -64,13 +62,10 @@ class UserBloc extends Bloc<UserEvent, UserState> {
     }
   }
 
-  // 🔥 ADD USER (OFFLINE-FIRST + STABLE)
   Future<void> _onAddUser(AddUserEvent event, Emitter<UserState> emit) async {
     try {
-      // Save user
       await addUser(event.name, event.job);
 
-      // 🔥 Immediately fetch fresh data (NO event dispatch)
       emit(state.copyWith(isLoading: true));
 
       final users = await getUsers(1);

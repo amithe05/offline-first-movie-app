@@ -4,7 +4,6 @@ class Movie {
   final String poster;
   final String releaseDate;
 
-  // 🔥 ADD THESE
   final String? overview;
   final double? rating;
   final bool isBookmarked;
@@ -16,7 +15,7 @@ class Movie {
     required this.releaseDate,
     this.overview,
     this.rating,
-    this.isBookmarked = false, // 🔥 IMPORTANT
+    this.isBookmarked = false,
   });
 
   Movie copyWith({bool? isBookmarked}) {

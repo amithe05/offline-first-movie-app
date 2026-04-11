@@ -6,9 +6,6 @@ import 'package:path/path.dart' as p;
 
 part 'app_database.g.dart';
 
-/// ===============================
-/// 👤 USERS TABLE
-/// ===============================
 class Users extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
@@ -16,12 +13,9 @@ class Users extends Table {
   BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
 }
 
-/// ===============================
-/// 🔖 BOOKMARKS TABLE
-/// ===============================
 class Bookmarks extends Table {
-  IntColumn get id => integer()(); // movieId
-  IntColumn get userId => integer()(); // link to user
+  IntColumn get id => integer()();
+  IntColumn get userId => integer()();
   TextColumn get title => text()();
   TextColumn get poster => text()();
 
@@ -29,19 +23,12 @@ class Bookmarks extends Table {
   Set<Column> get primaryKey => {id, userId};
 }
 
-/// ===============================
-/// 🗄 DATABASE
-/// ===============================
 @DriftDatabase(tables: [Users, Bookmarks])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
   int get schemaVersion => 1;
-
-  // ===============================
-  // 👤 USER METHODS
-  // ===============================
 
   Future<int> insertUser(UsersCompanion user) => into(users).insert(user);
 
@@ -55,11 +42,6 @@ class AppDatabase extends _$AppDatabase {
         const UsersCompanion(isSynced: Value(true)),
       );
 
-  // ===============================
-  // 🔖 BOOKMARK METHODS
-  // ===============================
-
-  /// ➕ Add bookmark
   Future<void> addBookmark({
     required int movieId,
     required int userId,
@@ -75,20 +57,17 @@ class AppDatabase extends _$AppDatabase {
         title: Value(title),
         poster: Value(poster),
       ),
-      mode: InsertMode.insertOrReplace, // 🔥 safer
+      mode: InsertMode.insertOrReplace,
     );
   }
 
-  /// 📥 Get all bookmarks for a user
   Future<List<Bookmark>> getBookmarks(int userId) =>
       (select(bookmarks)..where((b) => b.userId.equals(userId))).get();
 
-  /// ❌ Remove bookmark
   Future<void> removeBookmark(int movieId, int userId) => (delete(
     bookmarks,
   )..where((b) => b.id.equals(movieId) & b.userId.equals(userId))).go();
 
-  /// 🔍 Check bookmark
   Future<bool> isBookmarked(int movieId, int userId) async {
     final result = await (select(
       bookmarks,
@@ -98,9 +77,6 @@ class AppDatabase extends _$AppDatabase {
   }
 }
 
-/// ===============================
-/// 🔌 DB CONNECTION
-/// ===============================
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
     final dir = await getApplicationDocumentsDirectory();

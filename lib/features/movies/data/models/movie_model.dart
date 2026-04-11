@@ -8,7 +8,7 @@ class MovieModel extends Movie {
     required super.releaseDate,
     super.overview,
     super.rating,
-    super.isBookmarked, // 🔥 IMPORTANT
+    super.isBookmarked,
   });
 
   factory MovieModel.fromJson(Map<String, dynamic> json) {
@@ -22,7 +22,6 @@ class MovieModel extends Movie {
       overview: json['overview'],
       rating: (json['vote_average'] ?? 0).toDouble(),
 
-      // 🔥 DEFAULT (will be overridden by DB merge)
       isBookmarked: false,
     );
   }

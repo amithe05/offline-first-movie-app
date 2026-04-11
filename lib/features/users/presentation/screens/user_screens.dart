@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:offline_first_movie_app/features/movies/presentation/bloc/movie_bloc.dart';
 import 'package:offline_first_movie_app/features/movies/presentation/screens/movie_screen.dart';
+import 'package:offline_first_movie_app/features/movies/presentation/widgets/movie_shimmer.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_bloc.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_event.dart';
 import 'package:offline_first_movie_app/features/users/presentation/bloc/user_state.dart';
@@ -24,24 +25,49 @@ class _UsersScreenState extends State<UsersScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.grey[100],
 
       appBar: AppBar(
-        title: const Text("Users"),
+        title: const Text(
+          "Users",
+          style: TextStyle(fontWeight: FontWeight.w600),
+        ),
+        centerTitle: true,
         backgroundColor: Colors.blue,
         elevation: 0,
       ),
 
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.blue,
+        elevation: 4,
         onPressed: () => _showAddUserDialog(context),
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.add, size: 28),
       ),
 
       body: BlocBuilder<UserBloc, UserState>(
         builder: (context, state) {
           if (state.isLoading && state.users.isEmpty) {
-            return const Center(child: CircularProgressIndicator());
+            return const MovieShimmer();
+          }
+
+          if (state.users.isEmpty) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.people_outline,
+                    size: 80,
+                    color: Colors.grey.shade400,
+                  ),
+                  const SizedBox(height: 10),
+                  const Text(
+                    "No users found",
+                    style: TextStyle(fontSize: 16, color: Colors.grey),
+                  ),
+                ],
+              ),
+            );
           }
 
           return ListView.builder(
@@ -50,13 +76,22 @@ class _UsersScreenState extends State<UsersScreen> {
             itemBuilder: (context, index) {
               final user = state.users[index];
 
-              return Card(
-                elevation: 3,
+              return Container(
                 margin: const EdgeInsets.only(bottom: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
                 child: ListTile(
+                  contentPadding: const EdgeInsets.all(12),
+
                   onTap: () {
                     Navigator.push(
                       context,
@@ -68,15 +103,34 @@ class _UsersScreenState extends State<UsersScreen> {
                       ),
                     );
                   },
+
                   leading: CircleAvatar(
+                    radius: 26,
                     backgroundColor: Colors.blue.shade100,
-                    backgroundImage: NetworkImage(user.avatar),
+                    child: ClipOval(
+                      child: Image.network(
+                        user.avatar,
+                        width: 52,
+                        height: 52,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const Icon(
+                          Icons.person,
+                          size: 28,
+                          color: Colors.blue,
+                        ),
+                      ),
+                    ),
                   ),
+
                   title: Text(
                     "${user.firstName} ${user.lastName}",
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                    ),
                   ),
-                  subtitle: const Text("Flutter User"),
+
+                  trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                 ),
               );
             },
@@ -86,7 +140,6 @@ class _UsersScreenState extends State<UsersScreen> {
     );
   }
 
-  // 🔥 Bottom Sheet UI
   void _showAddUserDialog(BuildContext context) {
     final nameController = TextEditingController();
     final jobController = TextEditingController();

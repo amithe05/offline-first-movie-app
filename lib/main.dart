@@ -9,7 +9,6 @@ import 'injection_container.dart' as di;
 
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
-    // 🔥 CALL SYNC LOGIC HERE
     await di.sl<SyncService>().syncUsers();
 
     return Future.value(true);

@@ -18,9 +18,6 @@ class MovieBloc extends Bloc<MovieEvent, MovieState> {
     on<FetchMovieDetail>(_onFetchMovieDetail);
   }
 
-  // ===============================
-  // 🎬 FETCH MOVIES (WITH USER ID)
-  // ===============================
   Future<void> _onFetchMovies(
     FetchMovies event,
     Emitter<MovieState> emit,
@@ -28,7 +25,6 @@ class MovieBloc extends Bloc<MovieEvent, MovieState> {
     try {
       emit(state.copyWith(isLoading: true));
 
-      // 🔥 PASS USER ID
       final movies = await getMovies(1, event.userId);
 
       emit(
@@ -45,9 +41,6 @@ class MovieBloc extends Bloc<MovieEvent, MovieState> {
     }
   }
 
-  // ===============================
-  // 📄 PAGINATION
-  // ===============================
   Future<void> _onLoadMoreMovies(
     LoadMoreMovies event,
     Emitter<MovieState> emit,
@@ -57,7 +50,6 @@ class MovieBloc extends Bloc<MovieEvent, MovieState> {
 
       final nextPage = state.page + 1;
 
-      // 🔥 PASS USER ID HERE ALSO
       final movies = await getMovies(nextPage, event.userId);
 
       emit(
@@ -72,9 +64,6 @@ class MovieBloc extends Bloc<MovieEvent, MovieState> {
     }
   }
 
-  // ===============================
-  // 🎬 FETCH MOVIE DETAIL
-  // ===============================
   Future<void> _onFetchMovieDetail(
     FetchMovieDetail event,
     Emitter<MovieState> emit,
@@ -91,9 +80,6 @@ class MovieBloc extends Bloc<MovieEvent, MovieState> {
     }
   }
 
-  // ===============================
-  // 🔖 TOGGLE BOOKMARK (FIXED)
-  // ===============================
   Future<void> _onToggleBookmark(
     ToggleBookmark event,
     Emitter<MovieState> emit,
@@ -101,7 +87,6 @@ class MovieBloc extends Bloc<MovieEvent, MovieState> {
     try {
       await repository.toggleBookmark(event.movie, event.userId);
 
-      // 🔥 ALWAYS REFRESH FROM SOURCE OF TRUTH
       add(FetchMovies(event.userId));
     } catch (e) {
       print("Bookmark Error: $e");
