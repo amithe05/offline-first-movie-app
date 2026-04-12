@@ -87,6 +87,9 @@ flutter run
 - Production-ready code structure
 
 
+![Home](assets/images/40003.jpg)
+![Details](assets/images/40004.jpg)
+![Bookmark](assets/images/40005.jpg)
 
 
 
