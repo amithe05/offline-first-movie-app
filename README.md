@@ -87,10 +87,12 @@ flutter run
 - Production-ready code structure
 
 
-<<<<<<< HEAD
+![App Screenshot](assets/images/40003.jpg)
+![App Screenshot](assets/images/40004jpg)
+![App Screenshot](assets/images/40005jpg)
 
-=======
->>>>>>> 014f7c13a4ea3363fff13458d81b7fc192db54a8
+
+
 
 
 
