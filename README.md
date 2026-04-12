@@ -87,9 +87,10 @@ flutter run
 - Production-ready code structure
 
 
-![Home](assets/images/40003.jpg)
-![Details](assets/images/40004.jpg)
-![Bookmark](assets/images/40005.jpg)
+
+<img src="https://raw.githubusercontent.com/amithe05/offline-first-movie-app/main/assets/images/40003.jpg" width="250"/>
+<img src="https://raw.githubusercontent.com/amithe05/offline-first-movie-app/main/assets/images/40004.jpg" width="250"/>
+<img src="https://raw.githubusercontent.com/amithe05/offline-first-movie-app/main/assets/images/40005.jpg" width="250"/>
 
 
 
