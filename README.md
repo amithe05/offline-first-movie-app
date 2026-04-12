@@ -72,12 +72,14 @@ flutter run
 - App works without internet
 - Failed requests are stored and retried later
 - Background sync using WorkManager
+
 🎨 UI Highlights
 - Clean blue & white theme
 - Loading shimmer
 - Retry UI on failure
 - Empty state handling
 - Smooth navigation
+
 💡 Key Highlights
 - Real-world offline-first implementation
 - Proper separation of concerns
@@ -85,7 +87,10 @@ flutter run
 - Production-ready code structure
 
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 014f7c13a4ea3363fff13458d81b7fc192db54a8
 
 
 
