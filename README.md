@@ -87,9 +87,6 @@ flutter run
 - Production-ready code structure
 
 
-![App Screenshot](assets/images/40003.jpg)
-![App Screenshot](assets/images/40004jpg)
-![App Screenshot](assets/images/40005jpg)
 
 
 
